@@ -178,13 +178,20 @@ Every task gets Level 1-2. Critical findings get Level 3. Phase transitions get 
 
 ### Version Bumping Checklist
 
-Version lives in 4 places. All must match:
+Version lives in 5 places. All must match:
 
 ```
 1. .claude-plugin/plugin.json                                     → version field
-2. ~/nagi_plugins/nagisanzenin-plugins/.claude-plugin/marketplace.json → plugins[0].version
-3. ~/.claude/plugins/installed_plugins.json                        → production-grade@nagisanzenin entry
-4. ~/.claude/plugins/cache/nagisanzenin/production-grade/{version}/ → directory name
+2. .codex-plugin/plugin.json                                      → version field (lockstep mirror)
+3. ~/nagi_plugins/nagisanzenin-plugins/.claude-plugin/marketplace.json → plugins[0].version
+4. ~/.claude/plugins/installed_plugins.json                        → production-grade@nagisanzenin entry
+5. ~/.claude/plugins/cache/nagisanzenin/production-grade/{version}/ → directory name
+```
+
+The bump is a grep, not a memory exercise — and the README version badge rides along:
+
+```
+grep -rn '"version"' .claude-plugin .codex-plugin; grep -n 'version-' README.md
 ```
 
 **Versioning policy:**
@@ -507,7 +514,7 @@ Before every commit, verify:
 
 - [ ] All modified skill files still load all 9 protocols
 - [ ] Phase numbering is consecutive and consistent (`[1/N]` through `[N/N]`)
-- [ ] Version is bumped in all 4 locations (if version-worthy change)
+- [ ] Version is bumped in all 5 locations (if version-worthy change)
 - [ ] CHANGELOG.md is updated
 - [ ] README.md reflects any user-visible changes
 - [ ] No new open-ended questions introduced (all interactions use AskUserQuestion)
@@ -529,7 +536,7 @@ You are likely a Claude Code session implementing a change to this plugin. Here 
 3. **Read the skill you're modifying** — its SKILL.md and all its phase files — before changing anything.
 4. **Read the protocols** (`skills/_shared/protocols/`) that the skill loads. Your changes must not violate them.
 5. **Changes propagate.** If you modify a protocol, it affects all 14 skills. If you modify the orchestrator's routing table, it affects what skills run for which requests. Think through the blast radius.
-6. **Version management is manual.** When bumping versions, update all 4 locations listed in Section 4. Miss one and the install breaks.
+6. **Version management is manual.** When bumping versions, update all 5 locations listed in Section 4 (the `.codex-plugin` mirror stays in lockstep). Miss one and the install breaks.
 7. **Test by installing.** After changes, copy files to `~/.claude/plugins/cache/nagisanzenin/production-grade/{version}/` and update `~/.claude/plugins/installed_plugins.json`. Then invoke the skill to verify.
 8. **The user (Quan) is non-technical.** He is a product/business person. His partner is a senior engineer. Design for both: simple interactions for the user, rigorous output for the engineer.
 9. **Ask before destroying.** If you're about to delete files, remove protocols, change version numbers, or modify the orchestrator — confirm with the user first.

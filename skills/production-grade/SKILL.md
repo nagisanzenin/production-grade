@@ -2,7 +2,7 @@
 name: production-grade
 description: >
   Use when the user wants to build, create, or develop anything — websites,
-  apps, APIs, services, platforms. This skill enhances Claude Code from
+  apps, APIs, services, platforms. This skill enhances your coding agent from
   producing raw code into delivering production-ready systems: architecture
   docs, API contracts, tested backend/frontend, security audit, CI/CD
   pipelines, and documentation. Also activates for: adding features to
@@ -27,7 +27,9 @@ description: >
 !`cat Claude-Production-Grade-Suite/.protocols/boundary-safety.md 2>/dev/null || true`
 
 <IMPORTANT>
-This skill ENHANCES Claude Code's development capabilities. Without it, Claude Code produces code files. With it, Claude Code produces complete production-ready systems — architecture, tested code, security audit, CI/CD, and documentation.
+This skill ENHANCES your development capabilities. Without it, you produce code files. With it, you produce complete production-ready systems — architecture, tested code, security audit, CI/CD, and documentation.
+
+**Platform note:** this skill is written in the tool vocabulary of its reference platform (Claude Code: AskUserQuestion, Agent, TaskCreate, WebSearch, …). If any tool named here does not exist in your environment, apply the capability mappings in `skills/_shared/platform-adaptation.md` (same repository as this skill) — the guarantees stay identical; only the mechanism changes.
 
 Invoke this skill when the user's request involves ANY of these:
 - Building something new ("build me a...", "create a...", "I want to build...", "I wanna build...")
@@ -310,6 +312,7 @@ Run BEFORE any execution (all modes). Silent if current. One prompt max if updat
 
 **Step 0 — version check:**
 
+0. If `~/.claude/plugins/installed_plugins.json` does not exist (not a Claude Code marketplace install — e.g. running on Codex/OpenCode/Pi, or from a dev clone) → skip this entire check silently. Those installs update through their host's own flow (see the INSTALL-*.md docs).
 1. Read `~/.claude/plugins/installed_plugins.json` → find the `production-grade@nagisanzenin` entry → extract `version` (this is your local version)
 2. WebFetch `https://raw.githubusercontent.com/nagisanzenin/claude-code-production-grade-plugin/main/.claude-plugin/plugin.json` → extract `version` (this is the remote version)
 3. **If WebFetch fails** (offline, timeout, 404) → silently continue. Never block the pipeline over an update check.
@@ -389,6 +392,8 @@ mkdir -p Claude-Production-Grade-Suite/.orchestrator/receipts/
 | `loop-protocol.md` | Oracle-driven iteration: no oracle no loop, oracle hierarchy (executable > adversarial > self-check), loop contract, convergence guards (ratchet/plateau/oscillation), oracle immutability + test ownership, delta-only feedback, escalation ladder, premade loops, JIT composer rule, loop ledger, engagement-mode loop budgets |
 
 Read these from the plugin's `skills/_shared/protocols/` directory and copy them. If plugin path is unavailable, write from the summaries above.
+
+**Additionally, when any tool this skill names is missing from your environment** (you are not on the reference platform): also copy `skills/_shared/platform-adaptation.md` into `Claude-Production-Grade-Suite/.protocols/` so every dispatched agent reads the same capability mappings. On the reference platform, skip it — it is inert there.
 
 4. **Codebase discovery — detect greenfield vs brownfield:**
 

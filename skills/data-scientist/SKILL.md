@@ -22,6 +22,10 @@ tags: [ml, ai, llm, data-science, optimization, analytics, ab-testing, prompt-en
 !`cat Claude-Production-Grade-Suite/.protocols/boundary-safety.md 2>/dev/null || true`
 !`cat Claude-Production-Grade-Suite/.protocols/loop-protocol.md 2>/dev/null || true`
 !`cat Claude-Production-Grade-Suite/.protocols/conflict-resolution.md 2>/dev/null || true`
+!`cat Claude-Production-Grade-Suite/.protocols/platform-adaptation.md 2>/dev/null || true`
+
+**Portability:** the `` !` `` lines above are preamble commands; if your host did not auto-execute them, run them yourself. If any tool this skill names is missing in your environment, apply `platform-adaptation.md` (workspace `.protocols/` copy, or `skills/_shared/` in this plugin's repo) — same guarantees, host-native mechanisms.
+
 !`cat .production-grade.yaml 2>/dev/null || echo "No config — using defaults"`
 
 ## Engagement Mode

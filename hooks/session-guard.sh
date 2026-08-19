@@ -20,7 +20,7 @@ cat <<GUARD
 
 This project was built with the production-grade pipeline. The \`$SUITE_DIR/\` directory contains ${ADR_COUNT} architecture decisions, ${RECEIPT_COUNT} pipeline receipts, and ${PROTOCOL_COUNT} protocols.
 
-**IMPORTANT — Before starting work, ask the user how they'd like to proceed using AskUserQuestion:**
+**IMPORTANT — Before starting work, ask the user how they'd like to proceed using your structured-question tool (AskUserQuestion on Claude Code; if your host has no such tool, print the options as a numbered list and wait for the reply):**
 
 Question: "This project was built with the production-grade pipeline. How would you like to work today?"
 Header: "Production-Grade Native Project"

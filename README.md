@@ -1,4 +1,4 @@
-# Production Grade Plugin for Claude Code
+# Production Grade Plugin
 
 <p align="center">
   <img src="assets/banner.png" alt="Meet the Production Grade crew — 14 AI agents" width="700">
@@ -8,7 +8,8 @@
   <a href="https://github.com/nagisanzenin/claude-code-production-grade-plugin"><img src="https://img.shields.io/github/stars/nagisanzenin/claude-code-production-grade-plugin?style=social" alt="GitHub stars"></a>
   <a href="https://discord.gg/3ux2c5xz"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License">
-  <img src="https://img.shields.io/badge/version-5.5.2-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/version-5.6.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/platforms-4-orange.svg" alt="4 platforms">
   <img src="https://img.shields.io/badge/agents-14-green.svg" alt="14 agents">
   <img src="https://img.shields.io/badge/protocols-9-red.svg" alt="9 protocols">
   <img src="https://img.shields.io/badge/execution%20modes-10-purple.svg" alt="10 modes">
@@ -20,6 +21,8 @@
 /plugin marketplace add nagisanzenin/claude-code-plugins
 /plugin install production-grade@nagisanzenin
 ```
+
+> **New in v5.6 — one repo, four platforms.** The same 14 skills now install natively on **Claude Code, OpenAI Codex, OpenCode, and Pi** — one shared core, thin per-platform glue, honest per-platform status. [Support matrix below.](#platforms)
 
 > **New in v5.5 — The Loop Engine.** Agents stop claiming "done" and start proving it. Every stage now loops against a check it can't argue with — typecheck, tests, or the running app clicking its own buttons — until it converges. [How it works.](#the-loop-engine)
 
@@ -40,6 +43,8 @@
 ## Release Timeline
 
 ```
+2026-08-19  v5.6  ●━━━ Omni-platform — native installs on Codex, OpenCode, Pi; platform-adaptation contract; pi payload-harness 14/14
+                  │
 2026-07-02  v5.5.2 ●━━━ Loop-engine robustness — resilient report-artifact writes + orchestrator recovery; deep-smoke requires an adversarial input
                   │
 2026-07-02  v5.5.1 ●━━━ Loop-engine hardening — trustworthy BUILD-exit deep-smoke gate, worktree-safe scoped oracle-gate, brownfield toolchain adoption
@@ -262,7 +267,7 @@ Not just full builds. The orchestrator reads your request and routes automatical
 | 11 | **SRE** | SLOs, chaos engineering, runbooks, capacity | Reliability |
 | 12 | **Data Scientist** | LLM optimization, prompt engineering, cost modeling | |
 | 13 | **Technical Writer** | API reference, dev guides, architecture docs | |
-| 14 | **Skill Maker** | Generates project-specific reusable Claude Code skills | |
+| 14 | **Skill Maker** | Generates project-specific reusable agent skills | |
 
 ---
 
@@ -402,19 +407,34 @@ Large skills split into **router + on-demand phases**. Only what's needed loads.
 
 ---
 
+## Platforms
+
+One repo, one shared core (`skills/` — Agent Skills standard `SKILL.md` — plus the protocols in `skills/_shared/`), thin per-platform glue. Where a platform lacks a tool the skills name, `skills/_shared/platform-adaptation.md` maps the mechanism; the guarantees (structured choices, receipts, gates, re-anchoring, oracle discipline) stay identical.
+
+| Platform | Install | Invoke | Status |
+|---|---|---|---|
+| **Claude Code** | `/plugin marketplace add nagisanzenin/claude-code-plugins` then `/plugin install production-grade@nagisanzenin` | `/production-grade …` or natural language | Reference platform — hooks, parallel waves, worktrees, everything |
+| **OpenAI Codex** | [INSTALL-CODEX.md](INSTALL-CODEX.md) — plugin route or Agent Skills route | `$production-grade …` | Manifests mirror the Claude ones; **not yet verified against a live Codex binary** (honest status in the doc) |
+| **OpenCode** | [INSTALL-OPENCODE.md](INSTALL-OPENCODE.md) — clone + one `skills.paths` config entry | natural language | **Verified live on v1.18.4**: all 14 skills discovered (`opencode debug skill`) |
+| **Pi** | `pi install git:github.com/nagisanzenin/claude-code-production-grade-plugin` — [INSTALL-PI.md](INSTALL-PI.md) | `/production-grade …` or `/skill:production-grade` | **Verified on pi 0.84.2, 14/14 checks** by the committed [payload-capture harness](experiments/pi-harness/) — skills, template, session-guard extension |
+
+Ambient enforcement varies by host: the SessionStart guard + PostToolUse oracle-gate hooks run on Claude Code (and ride along for Codex); Pi gets the session guard via `extensions/production-grade.ts`; on hosts without edit hooks, agents run the fast oracle themselves after every edit (loop-protocol Rule 7 — the hook is enforcement, not the rule).
+
 ## Installation
 
 ```bash
-# Marketplace (recommended)
+# Claude Code — marketplace (recommended)
 /plugin marketplace add nagisanzenin/claude-code-plugins
 /plugin install production-grade@nagisanzenin
 
 # Or from source
 git clone https://github.com/nagisanzenin/claude-code-production-grade-plugin.git
 claude --plugin-dir /path/to/claude-code-production-grade-plugin
+
+# Other platforms: see the support matrix above / INSTALL-<PLATFORM>.md
 ```
 
-**Requirements:** Claude Code (with plugin support), Docker & Docker Compose, Git.
+**Requirements:** an agent platform from the matrix above (Claude Code is the reference), Docker & Docker Compose, Git.
 
 Works on existing codebases — brownfield detection auto-maps your project structure.
 

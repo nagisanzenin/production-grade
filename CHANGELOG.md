@@ -2,6 +2,30 @@
 
 All notable changes to the Production Grade Plugin.
 
+## [5.6.0] — 2026-08-19 — Omni-platform
+
+One repo, four platforms. The shared core (the 14 `skills/` + `skills/_shared/` protocols) now installs natively on **OpenAI Codex, OpenCode, and Pi** alongside Claude Code, following the [omniplugin](https://github.com/nagisanzenin/omniplugin) playbook: thinnest glue per platform, capability-branched adaptation instead of forks, honest per-platform status. The core stays byte-identical across platforms; nothing changes for Claude Code users beyond the wording edits below.
+
+### Added
+- **`skills/_shared/platform-adaptation.md`** — the capability-mapping contract for non-reference hosts: AskUserQuestion → native picker or numbered list; Agent/Task dispatch → host subagents, fresh headless children (`PRODUCTION_GRADE_CHILD=1`), or inline-sequential with re-anchoring; Teams/TaskList → `.orchestrator/tasks.md` checklist; WebSearch absent → freshness lookups marked `UNVERIFIED`, never guessed. Deliberately **not** a 10th protocol: inert (never loaded) on Claude Code, copied into the workspace `.protocols/` only off-platform. Each of the 14 skills carries a one-line pointer.
+- **Codex glue** — `.codex-plugin/plugin.json` (mirrors the Claude manifest, maps `./skills/`; no `hooks` key so both Codex and any Codex-bundle reader discover `hooks/` by convention) + `.agents/plugins/marketplace.json` + [INSTALL-CODEX.md](INSTALL-CODEX.md).
+- **OpenCode route** — zero adapter code: clone + one `skills.paths` config entry. [INSTALL-OPENCODE.md](INSTALL-OPENCODE.md).
+- **Pi glue** — `prompts/production-grade.md` (`/production-grade` template, frontmatter quoted against pi's strict-YAML silent skip) + `extensions/production-grade.ts` (the session guard as a pi extension: one injected message in pipeline-built projects, silent everywhere else, inert headless and in children) + [INSTALL-PI.md](INSTALL-PI.md).
+- **`experiments/pi-harness/`** — committed payload-capture harness (mock OpenAI-compatible provider, sandboxed `HOME`): 14/14 checks on pi 0.84.2 — skill discovery, template expansion, guard injection/silence/child-hygiene, all asserted on captured model payloads.
+- **Antigravity manifest** — root `plugin.json` (`{name, description}` per its schema). Unverified, discovery-by-convention; no install doc yet.
+
+### Changed
+- **`hooks/hooks.json`** — commands now resolve the plugin root by waterfall (`CLAUDE_PLUGIN_ROOT` → `CODEX_PLUGIN_ROOT` → versioned cache scan) and exit silently when nothing resolves (before: unconditional `bash` on a guessed path). 9-case failure battery: silence + exit 0 in every foreign/failure case; guard still fires via the Codex waterfall in a suite project; oracle-gate's exit-2 feedback path preserved.
+- **Orchestrator** — auto-update check skips itself silently when `~/.claude/plugins/installed_plugins.json` is absent (non-marketplace installs update via their host's flow); bootstrap copies `platform-adaptation.md` into the workspace when off-platform; platform note in the header; "enhances Claude Code" phrasing generalized (the skill is read verbatim by four hosts now).
+- `hooks/session-guard.sh` guard text branches on capability ("your structured-question tool … if unavailable, numbered list") instead of assuming AskUserQuestion exists.
+
+### Known limits (honest status)
+- **Codex is not verified against a live binary** — manifests and hooks degrade harmlessly if wrong; Route B (Agent Skills install) is the fallback. INSTALL-CODEX.md itemizes verified vs not.
+- **OpenCode** verified = skill discovery on v1.18.4 (`opencode debug skill`, 14/14 skills, `_shared` excluded, `~` expansion); a full pipeline run on OpenCode has not been driven yet. No hooks on OpenCode.
+- **Pi** verified = transport (14/14 harness checks, pi 0.84.2 by local-path install); a live multi-turn pipeline with a real model and the `legacy-node20` line are not.
+- **OpenClaw** can read the new Codex manifest as a bundle (that is how its loader works); this was not exercised here — engram ships the identical manifest shape verified live on OpenClaw, and this repo's `hooks/` contains no hook packs, so the expected behavior is skills-only. Not claimed in the README matrix.
+- Wave parallelism and worktree isolation remain host-dependent; off-platform the adaptation contract trades wall-clock speed for the same receipts and gates.
+
 ## [5.5.2] — 2026-07-02 — Loop-engine robustness
 
 Hardening from a full-ceremony autonomous dogfood (a real nano SaaS built end-to-end DEFINE->SUSTAIN with 10 agents + 3 gates). Additive.

@@ -124,9 +124,10 @@ publish half.
    | # | Location | Field |
    |---|----------|-------|
    | 1 | This repo: `.claude-plugin/plugin.json` | `version` |
-   | 2 | Marketplace repo `nagisanzenin/claude-code-plugins`: `.claude-plugin/marketplace.json` | `plugins[0].version` |
-   | 3 | Local `~/.claude/plugins/installed_plugins.json` | the `production-grade@nagisanzenin` entry |
-   | 4 | Local cache dir `~/.claude/plugins/cache/nagisanzenin/production-grade/<version>/` | directory name |
+   | 2 | This repo: `.codex-plugin/plugin.json` | `version` (lockstep mirror — same bump, same commit) |
+   | 3 | Marketplace repo `nagisanzenin/claude-code-plugins`: `.claude-plugin/marketplace.json` | `plugins[0].version` |
+   | 4 | Local `~/.claude/plugins/installed_plugins.json` | the `production-grade@nagisanzenin` entry |
+   | 5 | Local cache dir `~/.claude/plugins/cache/nagisanzenin/production-grade/<version>/` | directory name |
 
    > Note: DEV_PROTOCOL §4 lists location #2 as a local path
    > (`~/nagi_plugins/nagisanzenin-plugins/...`). That is a *local working copy*
@@ -260,8 +261,8 @@ and update the README table) would prevent this class of drift.
 ```
 Publish a new version:
   1. edit code in this repo
-  2. bump version in: plugin.json, marketplace.json (claude-code-plugins),
-     installed_plugins.json, cache dir name
+  2. bump version in: .claude-plugin/plugin.json, .codex-plugin/plugin.json,
+     marketplace.json (claude-code-plugins), installed_plugins.json, cache dir name
   3. update CHANGELOG.md (+ README.md if user-visible)
   4. claude plugin validate .        (both repos)
   5. claude --plugin-dir ./          (smoke test) + /reload-plugins
