@@ -20,7 +20,7 @@ extensions/production-grade.ts # session guard: detects pipeline-built projects,
 ## Install
 
 ```bash
-pi install git:github.com/nagisanzenin/claude-code-production-grade-plugin
+pi install git:github.com/nagisanzenin/production-grade
 ```
 
 Pi clones the repo under `~/.pi/agent/git/…`, registers it in `~/.pi/agent/settings.json`, and — with no package.json present — discovers the skills, the template, and the extension by convention. `pi update` tracks the default branch. A local clone works too: `pi install /path/to/clone` references the path without copying (the route for hacking on the plugin). `pi remove <source>` undoes either.

@@ -1,11 +1,11 @@
 {
   "name": "production-grade",
-  "version": "5.6.0",
+  "version": "5.6.1",
   "description": "Enhances your coding agent from producing raw code into delivering production-ready systems. 14 specialized agents handle architecture, tested code, security audit, CI/CD, and documentation. Use for building apps/websites/services, adding features, hardening, deployment, testing, review, or architecture design.",
   "author": {
     "name": "nagisanzenin"
   },
-  "homepage": "https://github.com/nagisanzenin/claude-code-production-grade-plugin",
+  "homepage": "https://github.com/nagisanzenin/production-grade",
   "keywords": ["production-grade", "saas", "orchestrator", "full-stack", "meta-skill", "pipeline", "devops", "architecture", "testing", "security", "sre", "ai", "ml", "llm"],
   "skills": "./skills/",
   "interface": {

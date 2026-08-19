@@ -5,10 +5,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nagisanzenin/claude-code-production-grade-plugin"><img src="https://img.shields.io/github/stars/nagisanzenin/claude-code-production-grade-plugin?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/nagisanzenin/production-grade"><img src="https://img.shields.io/github/stars/nagisanzenin/production-grade?style=social" alt="GitHub stars"></a>
   <a href="https://discord.gg/3ux2c5xz"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License">
-  <img src="https://img.shields.io/badge/version-5.6.0-blue.svg" alt="Version">
+  <img src="https://img.shields.io/badge/version-5.6.1-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/platforms-4-orange.svg" alt="4 platforms">
   <img src="https://img.shields.io/badge/agents-14-green.svg" alt="14 agents">
   <img src="https://img.shields.io/badge/protocols-9-red.svg" alt="9 protocols">
@@ -30,7 +30,7 @@
 
 ## Built With This Plugin
 
-**Built something with this plugin? [Open a PR](https://github.com/nagisanzenin/claude-code-production-grade-plugin/pulls) to add your project here.**
+**Built something with this plugin? [Open a PR](https://github.com/nagisanzenin/production-grade/pulls) to add your project here.**
 
 | Project | Live | Description |
 |---------|------|-------------|
@@ -416,7 +416,7 @@ One repo, one shared core (`skills/` — Agent Skills standard `SKILL.md` — pl
 | **Claude Code** | `/plugin marketplace add nagisanzenin/claude-code-plugins` then `/plugin install production-grade@nagisanzenin` | `/production-grade …` or natural language | Reference platform — hooks, parallel waves, worktrees, everything |
 | **OpenAI Codex** | [INSTALL-CODEX.md](INSTALL-CODEX.md) — plugin route or Agent Skills route | `$production-grade …` | Manifests mirror the Claude ones; **not yet verified against a live Codex binary** (honest status in the doc) |
 | **OpenCode** | [INSTALL-OPENCODE.md](INSTALL-OPENCODE.md) — clone + one `skills.paths` config entry | natural language | **Verified live on v1.18.4**: all 14 skills discovered (`opencode debug skill`) |
-| **Pi** | `pi install git:github.com/nagisanzenin/claude-code-production-grade-plugin` — [INSTALL-PI.md](INSTALL-PI.md) | `/production-grade …` or `/skill:production-grade` | **Verified on pi 0.84.2, 14/14 checks** by the committed [payload-capture harness](experiments/pi-harness/) — skills, template, session-guard extension |
+| **Pi** | `pi install git:github.com/nagisanzenin/production-grade` — [INSTALL-PI.md](INSTALL-PI.md) | `/production-grade …` or `/skill:production-grade` | **Verified on pi 0.84.2, 14/14 checks** by the committed [payload-capture harness](experiments/pi-harness/) — skills, template, session-guard extension |
 
 Ambient enforcement varies by host: the SessionStart guard + PostToolUse oracle-gate hooks run on Claude Code (and ride along for Codex); Pi gets the session guard via `extensions/production-grade.ts`; on hosts without edit hooks, agents run the fast oracle themselves after every edit (loop-protocol Rule 7 — the hook is enforcement, not the rule).
 
@@ -428,8 +428,8 @@ Ambient enforcement varies by host: the SessionStart guard + PostToolUse oracle-
 /plugin install production-grade@nagisanzenin
 
 # Or from source
-git clone https://github.com/nagisanzenin/claude-code-production-grade-plugin.git
-claude --plugin-dir /path/to/claude-code-production-grade-plugin
+git clone https://github.com/nagisanzenin/production-grade.git
+claude --plugin-dir /path/to/production-grade
 
 # Other platforms: see the support matrix above / INSTALL-<PLATFORM>.md
 ```
@@ -475,11 +475,11 @@ Join the Discord to share what you've built, discuss workflows, report bugs, and
 
 ## Star History
 
-<a href="https://star-history.com/#nagisanzenin/claude-code-production-grade-plugin&Date">
+<a href="https://star-history.com/#nagisanzenin/production-grade&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=nagisanzenin/claude-code-production-grade-plugin&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=nagisanzenin/claude-code-production-grade-plugin&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=nagisanzenin/claude-code-production-grade-plugin&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=nagisanzenin/production-grade&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=nagisanzenin/production-grade&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=nagisanzenin/production-grade&type=Date" />
  </picture>
 </a>
 

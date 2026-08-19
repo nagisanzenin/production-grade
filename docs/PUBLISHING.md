@@ -19,7 +19,7 @@ GitHub Releases, or CI — everything is driven by files on the `main` branch.
 
 | Repo | Role | Key file |
 |------|------|----------|
-| **`nagisanzenin/claude-code-production-grade-plugin`** (this repo) | The plugin itself — skills, hooks, protocols. | `.claude-plugin/plugin.json` |
+| **`nagisanzenin/production-grade`** (this repo) | The plugin itself — skills, hooks, protocols. | `.claude-plugin/plugin.json` |
 | **`nagisanzenin/claude-code-plugins`** | The **marketplace** — the catalog Claude Code reads to discover and install the plugin. | `.claude-plugin/marketplace.json` |
 
 ```mermaid
@@ -43,7 +43,7 @@ flowchart TD
   "plugins": [
     {
       "name": "production-grade",
-      "source": { "source": "github", "repo": "nagisanzenin/claude-code-production-grade-plugin" },
+      "source": { "source": "github", "repo": "nagisanzenin/production-grade" },
       "description": "14 AI agents for all software engineering work. ...",
       "version": "5.4.0"
     }

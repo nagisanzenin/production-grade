@@ -2,6 +2,14 @@
 
 All notable changes to the Production Grade Plugin.
 
+## [5.6.1] — 2026-08-19 — Repo rename
+
+The repository is now **`nagisanzenin/production-grade`** (was `claude-code-production-grade-plugin`) — the omni-platform release made the old prefix wrong, and the new name matches the sibling repos (engram, omniplugin, effortmining, idiolect, less). GitHub redirects every old URL — git clones, `pi install git:…`, raw.githubusercontent (verified live) — so existing installs and links keep working; this release just makes every reference point at the real name.
+
+### Changed
+- All in-repo references updated: the orchestrator's auto-updater URLs (raw plugin.json + clone URL), README badges/links/matrix, INSTALL-CODEX/OPENCODE/PI install commands, `.codex-plugin` homepage, PUBLISHING two-repo table. The marketplace repo's `source.repo` now points at the new name.
+- Plugin name, cache paths, and command spelling are unchanged — only the repo moved.
+
 ## [5.6.0] — 2026-08-19 — Omni-platform
 
 One repo, four platforms. The shared core (the 14 `skills/` + `skills/_shared/` protocols) now installs natively on **OpenAI Codex, OpenCode, and Pi** alongside Claude Code, following the [omniplugin](https://github.com/nagisanzenin/omniplugin) playbook: thinnest glue per platform, capability-branched adaptation instead of forks, honest per-platform status. The core stays byte-identical across platforms; nothing changes for Claude Code users beyond the wording edits below.

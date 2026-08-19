@@ -19,7 +19,7 @@ hooks/                             # SHARED — session-guard + oracle-gate (sel
 ### Route A — as a plugin
 
 ```bash
-codex plugin marketplace add nagisanzenin/claude-code-production-grade-plugin
+codex plugin marketplace add nagisanzenin/production-grade
 codex plugin add production-grade@production-grade
 # or /plugin … in-session; restart Codex / reload plugins
 ```
@@ -31,9 +31,9 @@ The skills become available as **`$production-grade`**, `$polymath`, `$solution-
 Any Agent Skills installer works, because `skills/*/SKILL.md` is the open standard:
 
 ```bash
-npx skills add nagisanzenin/claude-code-production-grade-plugin
+npx skills add nagisanzenin/production-grade
 # or, with Codex's bundled installer:
-#   $skill-installer install production-grade from nagisanzenin/claude-code-production-grade-plugin
+#   $skill-installer install production-grade from nagisanzenin/production-grade
 ```
 
 If your installer stages **only the skill folders**, note that the skills read `skills/_shared/` (protocols and the platform-adaptation map) — prefer an installer that brings the whole `skills/` tree, or fall back to a plain clone and point your agent at `skills/`. The skills degrade gracefully either way (each carries an inline fallback paragraph), but the shared protocols are where the full discipline lives.

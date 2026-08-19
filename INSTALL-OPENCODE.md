@@ -18,7 +18,7 @@ Nothing else. OpenCode does not read the Claude/Codex manifests, and this plugin
 1. Clone the repo somewhere stable:
 
 ```bash
-git clone https://github.com/nagisanzenin/claude-code-production-grade-plugin.git \
+git clone https://github.com/nagisanzenin/production-grade.git \
   ~/.local/share/production-grade
 ```
 
