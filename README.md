@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/nagisanzenin/production-grade"><img src="https://img.shields.io/github/stars/nagisanzenin/production-grade?style=social" alt="GitHub stars"></a>
   <a href="https://discord.gg/3ux2c5xz"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
-  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT License">
+  <img src="https://img.shields.io/badge/License-MITNC--1.0-yellow.svg" alt="MITNC-1.0">
   <img src="https://img.shields.io/badge/version-5.6.1-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/platforms-4-orange.svg" alt="4 platforms">
   <img src="https://img.shields.io/badge/agents-14-green.svg" alt="14 agents">
@@ -496,10 +496,14 @@ Five Claude Code plugins from the same workshop. Most share one habit: *let a de
 
 ## License
 
-MIT
+[MITNC-1.0](LICENSE)
 
 ---
 
 <p align="center">
   <strong>14 agents. 9 protocols. 10 modes. One install.</strong>
 </p>
+
+### License scope
+
+[MITNC-1.0](LICENSE) applies to work owned by nagisanzenin. Other contributors retain their existing terms. See [third-party notices](THIRD-PARTY-NOTICES.md).
